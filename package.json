@@ -1,0 +1,43 @@
+{
+  "name": "blogger-mcp",
+  "version": "0.1.0",
+  "description": "Blogger API v3 的本機 MCP server：讓 Claude 讀寫 Blogger 文章、標籤、草稿與預約發佈（含自訂永久連結與圖片保護）",
+  "author": "王祥宇 (hhb01)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hhb01/blogger-mcp.git"
+  },
+  "homepage": "https://github.com/hhb01/blogger-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "blogger",
+    "claude",
+    "google-api",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "blogger-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "auth": "tsc && node dist/auth.js",
+    "start": "node dist/index.js",
+    "prepare": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "googleapis": "^190.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

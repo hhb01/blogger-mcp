@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "blogger": {
+      "command": "C:\Program Files\nodejs\node.exe",
+      "args": ["C:\path\to\blogger-mcp\dist\index.js"],
+      "env": {
+        "BLOGGER_BLOG_ID": "你的 Blog ID（npm run auth 後會列出）",
+        "BLOGGER_CLIENT_SECRET_PATH": "C:\Users\<你的帳號>\AppData\Roaming\blogger-mcp\client_secret.json"
+      }
+    }
+  }
+}

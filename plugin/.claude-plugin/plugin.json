@@ -1,0 +1,8 @@
+{
+  "name": "blogger-post",
+  "version": "0.1.0",
+  "description": "把文章（含圖片、封面）發到 Blogger：Chrome 上傳圖片取得 Blogger 圖床網址，再用 blogger MCP 寫內文、標籤、網址並發布。",
+  "author": { "name": "王祥宇 (hhb01)" },
+  "license": "MIT",
+  "repository": "https://github.com/hhb01/blogger-mcp"
+}

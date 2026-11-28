@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# 機密：OAuth 憑證與權杖（實際存放在 %APPDATA%\blogger-mcp，這裡只是保險）
+token.json
+client_secret*.json
+*.credentials.json
+.env
+.env.*
+!.env.example
+
+# 個人設定
+*.local.json
+*.bak*
