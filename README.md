@@ -39,6 +39,10 @@ src/
   google.ts   OAuth 用戶端、token 儲存與自動刷新、錯誤格式化
   auth.ts     npm run auth：loopback + PKCE 授權，完成後列出你的網誌 ID
   index.ts    MCP server 與 6 個工具（zod 參數驗證）
+  blogs.ts    npm run blogs：列出帳號下的網誌
+scripts/
+  install.ps1           Windows 一鍵安裝／重新授權
+  configure-claude.mjs  合併設定到 Claude 桌面 App（自動找設定檔、先備份）
 plugin/       Claude plugin：blogger-post skill
 examples/     Claude 桌面 App 設定範例
 ```
@@ -64,7 +68,27 @@ examples/     Claude 桌面 App 設定範例
 
 > 應用程式在「測試」狀態時，refresh token 7 天會過期，屆時重新執行 `npm run auth`。發布成正式版就不會過期。
 
-### 2. 安裝與授權
+### 2. 一鍵安裝（Windows，推薦）
+
+準備好上一步的 `client_secret.json`，在 PowerShell 執行：
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/hhb01/blogger-mcp/main/scripts/install.ps1)))
+```
+
+腳本會自動：
+1. 缺 Node.js / Git 時用 winget 安裝
+2. 把程式 clone 到 `%USERPROFILE%\blogger-mcp`（已存在就 `git pull` 更新）並編譯
+3. 問你 `client_secret.json` 在哪（可以直接把檔案拖進視窗），複製到 `%APPDATA%\blogger-mcp\`
+4. 開瀏覽器做 Google 授權
+5. 列出你的網誌讓你選（只有一個就自動選）
+6. 找到 Claude 桌面 App 的設定檔（一般安裝版、Microsoft Store 版都支援），先備份再合併 `blogger` 設定，不動其他 MCP
+
+完成後完全結束 Claude 桌面 App 再重開即可。**token 過期時再執行一次同一行指令**，已完成的步驟會略過，只重新授權。
+
+可選參數：`-SecretPath`、`-BlogId`、`-InstallDir`、`-ConfigPath`、`-ForceAuth`。已經有專案資料夾時也可以直接跑 `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`。
+
+### 2b. 手動安裝與授權
 
 ```powershell
 git clone https://github.com/hhb01/blogger-mcp.git
@@ -75,8 +99,8 @@ npm run auth
 
 `npm run auth` 會開瀏覽器授權，token 存到 `%APPDATA%\blogger-mcp\token.json`，最後列出你帳號下的網誌與 **Blog ID**。
 
-### 3. 加到 Claude 桌面 App
-打開「設定 → 開發人員 → 編輯設定」，加入（參考 [`examples/claude_desktop_config.example.json`](examples/claude_desktop_config.example.json)）：
+### 3. 加到 Claude 桌面 App（手動安裝時）
+執行 `npm run configure-claude -- --blog-id 你的ID` 會自動合併設定；或打開「設定 → 開發人員 → 編輯設定」，手動加入（參考 [`examples/claude_desktop_config.example.json`](examples/claude_desktop_config.example.json)）：
 
 ```json
 {
