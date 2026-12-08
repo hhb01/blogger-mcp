@@ -29,9 +29,7 @@
     "build": "tsc",
     "auth": "tsc && node dist/auth.js",
     "start": "node dist/index.js",
-    "prepare": "tsc",
-    "blogs": "node dist/blogs.js",
-    "configure-claude": "node scripts/configure-claude.mjs"
+    "prepare": "tsc"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
